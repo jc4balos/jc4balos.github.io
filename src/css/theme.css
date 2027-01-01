@@ -1,0 +1,20 @@
+/* SITE COLORS: change the hex values here. Save, then refresh the page. */
+:root{
+  --bar:#ff9a3c;       /* header and hero background */
+  --primary:#e8590c;   /* photo block, gallery, focus outline */
+  --secondary:#ffc078; /* tags, cards */
+  --accent:#ffd43b;    /* buttons, cards */
+  --soft:#ff922b;      /* cards */
+  --paper:#fff4e6;     /* page background */
+  --white:#ffffff;     /* boxes */
+  --ink:#000000;       /* text, borders, shadows */
+  --on-color:#000000;  /* text on colored blocks */
+}
+/* Dark mode: only the values that differ */
+:root[data-theme=dark]{
+  --bar:#3b1f0b;
+  --paper:#17100b;
+  --white:#261b13;
+  --ink:#fff4e6;
+  color-scheme:dark;
+}
