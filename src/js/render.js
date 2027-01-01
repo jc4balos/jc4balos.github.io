@@ -53,11 +53,10 @@ document.getElementById("top").innerHTML = `
     <form id="inquiry">
       <label>Your name<input name="name" autocomplete="name" required></label>
       <label>Your email<input name="email" type="email" autocomplete="email" required></label>
-      <label>Subject<input name="_subject" required></label>
+      <label>Subject<input name="subject" required></label>
       <label>Message<textarea name="message" rows="5" required></textarea></label>
-      <input type="text" name="_honey" hidden tabindex="-1">
+      <input type="checkbox" name="botcheck" hidden tabindex="-1">
       <button>Send message</button>
-      <p id="status" role="status"></p>
     </form>
     <div class="row">${social}</div>
   </div></section>`;
@@ -76,27 +75,39 @@ document.addEventListener("click", e => {
   g.querySelector("span").textContent = `${n + 1} / ${list.length}`;
 });
 
-// Emails the inquiry to LINKS.email through FormSubmit (formsubmit.co)
+// Emails the inquiry through Web3Forms (web3forms.com)
 document.addEventListener("submit", async e => {
+  if (e.target.id !== "inquiry") return;
   e.preventDefault();
-  const form = e.target, button = form.querySelector("button");
-  const say = text => (form.querySelector("#status").textContent = text);
-  button.disabled = true;
-  say("Sending your message.");
+
+  const form = e.target;
+  const submitBtn = form.querySelector("button");
+  const formData = new FormData(form);
+  formData.append("access_key", "38970b4d-0bce-459c-a352-97837f3d2983");
+
+  const originalText = submitBtn.textContent;
+  submitBtn.textContent = "Sending...";
+  submitBtn.disabled = true;
+
   try {
-    const res = await fetch(`https://formsubmit.co/ajax/${LINKS.email}`, {
+    const response = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      body: formData,
     });
-    const data = await res.json();
-    if (!res.ok || String(data.success) !== "true") throw new Error();
-    form.reset();
-    say("Message sent. Thank you!");
-  } catch {
-    say(`Your message wasn’t sent. Please try again, or email ${LINKS.email}.`);
+    const data = await response.json();
+
+    if (response.ok && data.success) {
+      alert("Success! Your message has been sent.");
+      form.reset();
+    } else {
+      alert("Error: " + data.message);
+    }
+  } catch (error) {
+    alert("Something went wrong. Please try again.");
+  } finally {
+    submitBtn.textContent = originalText;
+    submitBtn.disabled = false;
   }
-  button.disabled = false;
 });
 
 // Light and dark mode
