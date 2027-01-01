@@ -10,7 +10,7 @@ const gallery = i => {
   return `<div class="gallery" data-images="${esc(JSON.stringify(list))}">
     <img src="${esc(first.src)}" alt="${esc(first.caption || i.title)}" loading="lazy">
     <p class="caption">${first.caption || ""}</p>
-    ${list.length > 1 ? `<div class="controls"><button data-step="-1">Previous</button><span>1 / ${list.length}</span><button data-step="1">Next</button></div>` : ""}
+    ${list.length > 1 ? `<div class="controls"><button data-step="-1" aria-label="Previous picture"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" style="display:block"><path d="M15 5l-7 7 7 7"/></svg></button><span>1 / ${list.length}</span><button data-step="1" aria-label="Next picture"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" style="display:block"><path d="M9 5l7 7-7 7"/></svg></button></div>` : ""}
   </div>`;
 };
 const chips = list => (list?.length ? `<ul>${list.map(s => `<li>${s}</li>`).join("")}</ul>` : "");

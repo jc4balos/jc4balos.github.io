@@ -64,9 +64,6 @@ const LINKS = {
   linkedin: "https://www.linkedin.com/in/jc4balos/",
   facebook: "https://www.facebook.com/jc4balos/",
   instagram: "https://www.instagram.com/jc4balos_/",
-  certiport:
-    "https://www.credly.com/badges/81c0a2db-b582-4c0c-972e-375b15b86eee/linked_in_profile",
-  // croptradeRepo: "paste the URL here",
 };
 
 const SITE = {
@@ -141,6 +138,47 @@ const SITE = {
           ],
         },
         {
+          title: "User Service",
+          tag: "Microservice",
+          text: "A Spring Boot REST API for user accounts, login and roles. I built endpoints for registration, profile and email updates, password change and reset, and role management, with BCrypt password checks and JWT tokens that carry the user's roles.",
+          images: [
+            // { src: "src/img/user-service-1.jpg", caption: "Bruno API collection" },
+            // { src: "src/img/user-service-2.jpg", caption: "Login response with JWT" },
+          ],
+          details: {
+            Role: "Backend developer",
+            Year: "2024–2026",
+            Team: "Solo",
+          },
+          bullets: [
+            "Built versioned REST endpoints for user and role management",
+            "Issued signed, expiring JWTs with role claims on login",
+            "Set up dev, Docker and production configuration profiles",
+            "Documented and tested the API with a Bruno collection",
+          ],
+          stack: [
+            "Java 17",
+            "Spring Boot",
+            "Spring Data JPA",
+            "Spring Security",
+            "JWT",
+            "MySQL",
+            "Docker",
+            "Bruno",
+          ],
+          links: [
+            {
+              label: "View code",
+              url: "https://github.com/jc4balos/user-service",
+            },
+            {
+              label: "Bruno Collection",
+              url: "https://github.com/jc4balos/user-service/tree/main/bruno",
+            },
+          ],
+        },
+
+        {
           title: "CropTrade",
           tag: "Capstone",
           text: "An online marketplace and discussion portal for farmers. I developed the frontend.",
@@ -178,15 +216,41 @@ const SITE = {
       type: "cards",
       items: [
         {
-          title: "Database Management",
-          text: "MySQL, MariaDB, SQL, normalization, database design, ETL and data migration.",
+          title: "Backend Development",
+          text: "Java and PHP, with Spring Boot, Spring Data JPA, Hibernate and Maven for REST APIs and microservices.",
         },
-        { title: "Web Development", text: "HTML, CSS, JavaScript and PHP." },
         {
-          title: "Java",
-          text: "Spring Boot, Spring Data JPA, Hibernate and Maven for REST APIs and microservices.",
+          title: "API Design and Security",
+          text: "REST API design, JWT authentication, Spring Security and API testing with Bruno.",
         },
-        { title: "Python", text: "General-purpose programming and scripting." },
+        {
+          title: "Databases",
+          text: "MySQL and MariaDB: database design, normalization, SQL, ETL, data migration and automated backups.",
+        },
+        {
+          title: "Web Development",
+          text: "HTML, CSS and JavaScript for building web interfaces.",
+        },
+        {
+          title: "DevOps and Scripting",
+          text: "Docker, Apache, Git, GitHub, PowerShell and Python, including desktop apps with PySide6.",
+        },
+        {
+          title: "Systems Administration",
+          text: "Computer systems servicing, Windows, Group Policy and Task Scheduler.",
+        },
+        {
+          title: "Systems and Network Administration",
+          text: "Computer systems servicing, networking with DHCP and DNS setup, Windows, Group Policy and Task Scheduler.",
+        },
+        {
+          title: "Technical Training",
+          text: "CSS NC II instruction, lesson planning and competency assessment.",
+        },
+        {
+          title: "AI-Assisted Coding",
+          text: "Using AI tools to speed up development, with review and testing of the generated code.",
+        },
       ],
     },
     {
@@ -195,7 +259,7 @@ const SITE = {
       type: "timeline",
       items: [
         {
-          date: "Mar 2026 – Present",
+          date: "Mar 2026 – January 2027",
           title: "IT Staff, Top Link Global College",
           text: "Develop Project OneLink, deploy its servers with Docker, and manage IT operations for eight laboratories.",
         },
@@ -232,11 +296,38 @@ const SITE = {
           title: "IT Specialist: Databases",
           text: "Certiport",
           image: "src/img/cert/certiport.jpg",
-          link: LINKS.certiport,
+          link: "https://www.credly.com/badges/81c0a2db-b582-4c0c-972e-375b15b86eee/linked_in_profile",
           linkText: "Verify badge",
         },
         { title: "DICT Diagnostic Examination", text: "Passer" },
-        { title: "Customer Service NC II", text: "TESDA passer" },
+        {
+          title: "Customer Service NC II",
+          text: "TESDA",
+          details: {
+            Issued: "July 12, 2025",
+            Validity: "July 11, 2030",
+            COC1: "Prepare products for display",
+            COC2: "Sell products and services",
+            COC3: "Interact with customers",
+            COC4: "Operate retail equipment",
+            COC5: "Balance register/terminal",
+            COC6: "Perform stock control procedures",
+          },
+        },
+        {
+          title: "Visual Graphic Design NC III",
+          text: "TESDA",
+
+          details: {
+            Issued: "Jan 2027",
+            COC1: "Develop designs for a logo",
+            COC2: "Develop designs for print media",
+            COC3: "Develop designs for user experience",
+            COC4: "Develop designs for user interface",
+            COC5: "Develop designs for product packaging",
+            COC6: "Design booth and product/window display",
+          },
+        },
       ],
     },
   ],
