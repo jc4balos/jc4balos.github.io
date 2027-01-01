@@ -106,6 +106,7 @@ document.getElementById("top").innerHTML =
       <label>Message<textarea name="message" rows="5" required></textarea></label>
       <input type="checkbox" name="botcheck" hidden tabindex="-1">
       <button>Send message</button>
+      <p id="form-status" role="status" aria-live="polite"></p>
       <small>Your details are used only to reply to your inquiry.</small>
     </form>
     <div class="row">${social}</div>
@@ -141,6 +142,8 @@ document.addEventListener("submit", async (e) => {
   const originalText = submitBtn.textContent;
   submitBtn.textContent = "Sending...";
   submitBtn.disabled = true;
+  const status = form.querySelector("#form-status");
+  status.textContent = "";
 
   try {
     const response = await fetch("https://api.web3forms.com/submit", {
@@ -150,13 +153,13 @@ document.addEventListener("submit", async (e) => {
     const data = await response.json();
 
     if (response.ok && data.success) {
-      alert("Success! Your message has been sent.");
+      status.textContent = "Thank you! Your message has been sent.";
       form.reset();
     } else {
-      alert("Error: " + data.message);
+      status.textContent = "Your message was not sent: " + data.message;
     }
   } catch (error) {
-    alert("Something went wrong. Please try again.");
+    status.textContent = "Something went wrong. Please try again.";
   } finally {
     submitBtn.textContent = originalText;
     submitBtn.disabled = false;
@@ -208,9 +211,7 @@ document.addEventListener("click", (e) => {
   const section = document.getElementById("contact");
   const fits = section.offsetHeight < window.innerHeight;
   section.scrollIntoView({
-    behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
-      ? "auto"
-      : "smooth",
+    behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
     block: fits ? "center" : "start",
   });
 });
