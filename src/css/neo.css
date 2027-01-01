@@ -49,8 +49,8 @@ label{display:grid;gap:.3rem;width:100%;font-weight:700}
 input,textarea{width:100%;font:inherit;padding:.6rem;border:var(--line);background:var(--paper)}
 input:focus,textarea:focus{outline:4px solid var(--primary)}
 .reveal{opacity:0}
-.reveal.in{animation:rise .6s cubic-bezier(.2,1.4,.4,1) both;animation-delay:inherit;opacity:1}
-@keyframes rise{from{opacity:0;transform:translateY(50px) rotate(-2deg)}}
+.reveal.in{animation:rise .9s cubic-bezier(.22,.61,.36,1) both;animation-delay:inherit;opacity:1}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
 @keyframes bob{50%{transform:translateY(-14px) rotate(2deg)}}
 @media(prefers-reduced-motion:reduce){.photo::before{animation:none}}
 /* Small screens: compact menu, smaller hero, no overflow from long text or links */
@@ -101,3 +101,12 @@ dt{font-weight:700}
 .bullets li{border:0;padding:0;background:none;font-weight:400}
 .photos figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
 figcaption{font-weight:700;margin-top:.6rem}
+
+/* Fades and ease-ins */
+@media(prefers-reduced-motion:no-preference){
+  body{animation:fade .8s ease-in both}
+  #viewer[open]{animation:fade .35s ease-in}
+  #viewer .stage img{transition:width .25s ease}
+  .btn,button{transition:opacity .25s ease,transform .25s ease}
+}
+@keyframes fade{from{opacity:0}}

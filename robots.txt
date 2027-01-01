@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jc4balos.github.io/sitemap.xml
