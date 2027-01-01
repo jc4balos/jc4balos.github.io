@@ -64,7 +64,7 @@ const LINKS = {
   linkedin: "https://www.linkedin.com/in/jc4balos/",
   facebook: "https://www.facebook.com/jc4balos/",
   instagram: "https://www.instagram.com/jc4balos_/",
-  tiktok: "", // paste your TikTok profile URL here
+  tiktok: "https://www.tiktok.com/@jc4balos", // paste your TikTok profile URL here
 };
 
 const SITE = {
