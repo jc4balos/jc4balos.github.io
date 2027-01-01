@@ -64,6 +64,7 @@ const LINKS = {
   linkedin: "https://www.linkedin.com/in/jc4balos/",
   facebook: "https://www.facebook.com/jc4balos/",
   instagram: "https://www.instagram.com/jc4balos_/",
+  tiktok: "https://www.tiktok.com/@jc4balos",
 };
 
 const SITE = {
@@ -98,6 +99,11 @@ const SITE = {
       url: LINKS.instagram,
       icon: "src/img/icons/instagram.svg",
     },
+    {
+      label: "Tiktok",
+      url: LINKS.tiktok,
+      icon: "src/img/icons/tiktok.svg",
+    },
   ],
   sections: [
     {
@@ -105,20 +111,6 @@ const SITE = {
       title: "Projects",
       type: "projects",
       items: [
-        {
-          title: "Project OneLink",
-          tag: "School platform",
-          text: "A microservices platform that centralizes a school's administrative and IT processes. I helped design its architecture and built its user, laboratory request, inventory and IT administration services, plus the API gateway.",
-          stack: [
-            "Java",
-            "Spring Boot",
-            "JWT",
-            "RBAC",
-            "Nginx/OpenResty",
-            "Docker",
-            "Bruno",
-          ],
-        },
         {
           title: "Audrion",
           tag: "Open Source Project",
@@ -135,15 +127,37 @@ const SITE = {
               label: "Download",
               url: "https://github.com/jc4balos/Audrion/releases/latest",
             },
+            {
+              label: "Donate",
+              url: " https://buymeacoffee.com/jc4balost",
+            },
           ],
         },
+        {
+          title: "Project OneLink",
+          tag: "School platform",
+          text: "A microservices platform that centralizes a school's administrative and IT processes. I helped design its architecture and built its user, laboratory request, inventory and IT administration services, plus the API gateway.",
+          stack: [
+            "Java",
+            "Spring Boot",
+            "JWT",
+            "RBAC",
+            "Nginx/OpenResty",
+            "Docker",
+            "Bruno",
+          ],
+        },
+
         {
           title: "User Service",
           tag: "Microservice",
           text: "A Spring Boot REST API for user accounts, login and roles. I built endpoints for registration, profile and email updates, password change and reset, and role management, with BCrypt password checks and JWT tokens that carry the user's roles.",
           images: [
-            // { src: "src/img/user-service-1.jpg", caption: "Bruno API collection" },
-            // { src: "src/img/user-service-2.jpg", caption: "Login response with JWT" },
+            {
+              src: "src/img/user-service/1.png",
+              caption: "Bruno API collection",
+            },
+            { src: "src/img/user-service/2.png" },
           ],
           details: {
             Role: "Backend developer",
@@ -299,7 +313,7 @@ const SITE = {
           link: "https://www.credly.com/badges/81c0a2db-b582-4c0c-972e-375b15b86eee/linked_in_profile",
           linkText: "Verify badge",
         },
-        { title: "DICT Diagnostic Examination", text: "Passer" },
+
         {
           title: "Customer Service NC II",
           text: "TESDA",
