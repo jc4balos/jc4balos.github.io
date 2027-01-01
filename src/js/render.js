@@ -96,10 +96,17 @@ document.getElementById("top").innerHTML =
     <form id="inquiry">
       <label>Your name<input name="name" autocomplete="name" required></label>
       <label>Your email<input name="email" type="email" autocomplete="email" required></label>
-      <label>Subject<input name="subject" required></label>
+      <label>Contact number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09XX XXX XXXX" pattern="[0-9+\\(\\)\\s\\-]{7,20}" title="Enter a valid phone number" required></label>
+      <label>What do you need?<select name="subject" required>
+        <option value="">Choose one</option>
+        <option>Websites and Apps</option>
+        <option>Computer and Network Setup</option>
+        <option>Other</option>
+      </select></label>
       <label>Message<textarea name="message" rows="5" required></textarea></label>
       <input type="checkbox" name="botcheck" hidden tabindex="-1">
       <button>Send message</button>
+      <small>Your details are used only to reply to your inquiry.</small>
     </form>
     <div class="row">${social}</div>
   </div></section>`;
@@ -194,6 +201,7 @@ if (
     });
 }
 
+// Scroll the contact section to the middle of the screen
 document.addEventListener("click", (e) => {
   if (!e.target.closest('a[href="#contact"]')) return;
   e.preventDefault();

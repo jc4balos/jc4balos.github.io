@@ -80,7 +80,7 @@ const SITE = {
   },
   contact: {
     title: "Contact me",
-    text: "Have a project or a question? Send me a message.",
+    text: "Tell me what you need and I'll get back to you.",
   },
   socials: [
     { label: "GitHub", url: LINKS.github, icon: "src/img/icons/github.svg" },
@@ -114,11 +114,6 @@ const SITE = {
         {
           title: "Websites and Apps",
           text: "Get a website or system that makes your daily work easier and helps you serve your customers better.",
-          links: [{ label: "Inquire", url: "#contact" }],
-        },
-        {
-          title: "Data Management",
-          text: "Keep your records organized, safe and easy to find when you need them.",
           links: [{ label: "Inquire", url: "#contact" }],
         },
         {

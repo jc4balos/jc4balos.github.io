@@ -1,104 +1,42 @@
 /* Magazine placement. Delete the <link> in index.html to go back.
    The first item in a section is the lead story; the rest run three across.
    The last row always fills the width, however many items you add. */
-section {
-  border-top: 8px solid var(--ink);
-  padding-top: 0.8rem;
-}
+section{border-top:8px solid var(--ink);padding-top:.8rem}
 
-.grid.cards,
-.grid.timeline,
-.grid.photos {
-  grid-template-columns: repeat(6, 1fr);
-  gap: 1.4rem;
-}
-:is(.cards, .timeline, .photos) > * {
-  grid-column: span 2;
-}
-:is(.cards, .timeline, .photos) > :first-child,
-:is(.cards, .timeline, .photos) > :nth-child(3n + 2):last-child {
-  grid-column: 1/-1;
-}
-:is(.cards, .timeline, .photos) > :nth-child(3n + 2):nth-last-child(2),
-:is(.cards, .timeline, .photos) > :nth-child(3n):last-child {
-  grid-column: span 3;
-}
+.grid.cards,.grid.timeline,.grid.photos{grid-template-columns:repeat(6,1fr);gap:1.4rem}
+:is(.cards,.timeline,.photos)>*{grid-column:span 2}
+:is(.cards,.timeline,.photos)>:first-child,
+:is(.cards,.timeline,.photos)>:nth-child(3n+2):last-child{grid-column:1/-1}
+:is(.cards,.timeline,.photos)>:nth-child(3n+2):nth-last-child(2),
+:is(.cards,.timeline,.photos)>:nth-child(3n):last-child{grid-column:span 3}
 
 /* Lead story */
-:is(.cards, .timeline) > .card:first-child {
-  display: flow-root;
-  padding: 2rem;
-}
-.card:first-child > * {
-  margin-bottom: 0.8rem;
-}
-.card:first-child > h3 {
-  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
-}
-.card:first-child > .gallery {
-  float: right;
-  width: 55%;
-  margin-left: 1.8rem;
-}
-.photos > figure:first-child img {
-  aspect-ratio: 21/9;
-}
+:is(.cards,.timeline)>.card:first-child{display:flow-root;padding:2rem}
+.card:first-child>*{margin-bottom:.8rem}
+.card:first-child>h3{font-size:clamp(1.8rem,3.5vw,2.8rem)}
+.card:first-child>.gallery{float:right;width:55%;margin-left:1.8rem}
+.photos>figure:first-child img{aspect-ratio:21/9}
 
 /* Projects: cover feature, then photos alternate left and right */
-.project:first-child {
-  grid-template-columns: 1fr;
-}
-.project:first-child .gallery {
-  border-right: 0;
-  border-bottom: var(--line);
-}
-.project:first-child .gallery > img {
-  aspect-ratio: 21/9;
-}
-.project:first-child h3 {
-  font-size: clamp(2rem, 4.5vw, 3.5rem);
-}
-.project:first-child p {
-  max-width: 70ch;
+.project:first-child{grid-template-columns:1fr}
+.project:first-child .gallery{border-right:0;border-bottom:var(--line)}
+.project:first-child .gallery>img{aspect-ratio:21/9}
+.project:first-child h3{font-size:clamp(2rem,4.5vw,3.5rem)}
+.project:first-child p{max-width:70ch}
+
+@media(min-width:801px){
+  .project:nth-child(odd):not(:first-child,.solo){grid-template-columns:1fr 1.4fr}
+  .project:nth-child(odd):not(:first-child,.solo) .gallery{order:2;border-right:0;border-left:var(--line)}
+
 }
 
-@media (min-width: 801px) {
-  .project:nth-child(odd):not(:first-child, .solo) {
-    grid-template-columns: 1fr 1.4fr;
-  }
-  .project:nth-child(odd):not(:first-child, .solo) .gallery {
-    order: 2;
-    border-right: 0;
-    border-left: var(--line);
-  }
+@media(max-width:700px){
+  .grid>.card,.grid.photos>figure{grid-column:1/-1}
+  .card:first-child>.gallery{float:none;width:100%;margin-left:0}
 }
 
-@media (max-width: 700px) {
-  .grid > .card,
-  .grid.photos > figure {
-    grid-column: 1/-1;
-  }
-  .card:first-child > .gallery {
-    float: none;
-    width: 100%;
-    margin-left: 0;
-  }
-}
-
-#contact {
-  text-align: center;
-}
-
-#contact .contact {
-  margin-inline: auto;
-}
-
-#contact form {
-  text-align: left;
-  width: 100%;
-  min-width: 0;
-}
-
-#contact .row {
-  justify-content: center;
-}
+#contact { text-align: center; }
+#contact .contact { margin-inline: auto; }
+#contact form { text-align: left; width: 100%; min-width: 0; }
+#contact .row { justify-content: center; }
+select { width: 100%; font: inherit; padding: .6rem; border: var(--line); background: var(--paper); color: var(--ink); }
