@@ -1,21 +1,69 @@
 // EDIT THIS FILE to update the site. You don't need to touch the HTML.
 // Text may contain simple HTML, such as links.
 //
-// ADD A SECTION: copy a block inside "sections". The menu updates by itself.
-// Section types:
-//   cards    items: [{ title, text, image?, link?, linkText? }]
-//   projects items: [{ title, tag?, text, stack: [], images: [], links?: [{ label, url }] }]
-//   images   items: [{ src, alt, link? }]
-//   timeline items: [{ date, title, text }]
+// ADD PHOTOS: put the file in src/img/, then write its path. Names are case-sensitive
+// on GitHub Pages (Photo.JPG is not photo.jpg). Resize to about 1600px wide first.
+// ADD AN ITEM: copy a template below into a section's "items".
+// ADD A SECTION: copy the section template into "sections". The menu updates by itself.
+// HIDE A SECTION: add  hidden: true
+//
+// ---------------- TEMPLATES (copy, paste, remove the //) ----------------
+// Only "title" is needed in project, card and timeline items. Delete the rest if unused.
+//
+// Project (section type "projects")
+// {
+//   title: "Project name",
+//   tag: "Client work",
+//   text: "What it does and what you did.",
+//   images: [
+//     { src: "src/img/my-project-1.jpg", caption: "Login page" },
+//     "src/img/my-project-2.jpg",   // caption is optional
+//   ],
+//   details: { Role: "Backend developer", Year: "2027", Team: "3 people" },
+//   bullets: ["Built the REST API", "Deployed with Docker"],
+//   stack: ["Java", "Spring Boot"],
+//   links: [{ label: "View code", url: "https://github.com/jc4balos" }],
+// },
+//
+// Card: skill, certificate, award (section type "cards")
+// {
+//   title: "Certificate name",
+//   text: "Issuing organization",
+//   image: "src/img/cert/my-cert.jpg",
+//   details: { Issued: "Jan 2027" },
+//   link: "https://example.com",
+//   linkText: "Verify",
+// },
+//
+// Experience or education (section type "timeline")
+// {
+//   date: "2027 – Present",
+//   title: "Position, Organization",
+//   text: "Short summary.",
+//   bullets: ["First duty", "Second duty"],
+//   images: ["src/img/event-1.jpg"],
+// },
+//
+// Photo album section (put it inside "sections")
+// {
+//   id: "gallery",
+//   title: "Gallery",
+//   type: "photos",
+//   items: [
+//     { src: "src/img/event-1.jpg", caption: "Seminar, 2027" },
+//     { src: "src/img/event-2.jpg" },
+//   ],
+// },
+// -----------------------------------------------------------------------
 // All URLs live here. Use them anywhere below as LINKS.name
 const LINKS = {
+  music: "", // paste your music page URL here
   gitWrapped: "https://git-wrapped.com/2026/jc4balos",
   email: "jc4balos@gmail.com",
   github: "https://github.com/jc4balos",
   linkedin: "https://www.linkedin.com/in/jc4balos/",
-  facebook: "https://www.facebook.com/jc4bal0s/",
+  facebook: "https://www.facebook.com/jc4balos/",
   instagram: "https://www.instagram.com/jc4balos_/",
-  music: "https://pumpkinwarrior.github.io",
   certiport:
     "https://www.credly.com/badges/81c0a2db-b582-4c0c-972e-375b15b86eee/linked_in_profile",
   // croptradeRepo: "paste the URL here",
@@ -26,9 +74,10 @@ const SITE = {
     name: "John Conrad Abalos",
     role: "Software Engineer",
     intro:
-      'I plan and build scalable IT Solutuions. Based in Cabanatuan City, Nueva Ecija, Philippines. I am also a <a href="' +
-      LINKS.music +
-      '" target="_blank" rel="noopener">musician</a>.',
+      "I plan and build scalable IT Solutions. Based in Cabanatuan City, Nueva Ecija, Philippines. I am also a " +
+      (LINKS.music
+        ? `<a href="${LINKS.music}" target="_blank" rel="noopener">musician</a>.`
+        : "musician."),
     photo: "src/img/portrait.webp",
   },
   contact: {
@@ -74,6 +123,24 @@ const SITE = {
           ],
         },
         {
+          title: "Audrion",
+          tag: "Open Source Project",
+          text: "A Python-based DJ and live-event audio workstation featuring dual music decks, customizable soundboard, audio mixing, MIDI controller support, and programmable action buttons with macro automation.",
+          images: [
+            { src: "src/img/audrion/1.png", caption: "Main Interface" },
+            { src: "src/img/audrion/2.png", caption: "Pads and Macros" },
+            { src: "src/img/audrion/3.png", caption: "Macro Settings" }, // caption is optional
+          ],
+          stack: ["Python"],
+          links: [
+            { label: "View code", url: "https://github.com/jc4balos/Audrion" },
+            {
+              label: "Download",
+              url: "https://github.com/jc4balos/Audrion/releases/latest",
+            },
+          ],
+        },
+        {
           title: "CropTrade",
           tag: "Capstone",
           text: "An online marketplace and discussion portal for farmers. I developed the frontend.",
@@ -88,6 +155,7 @@ const SITE = {
           images: [1, 2, 3, 4, 5, 6, 7].map(
             (n) => `src/img/croptrade-${n}.jpg`,
           ),
+          url: LINKS.instagram,
         },
       ],
     },

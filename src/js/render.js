@@ -1,23 +1,43 @@
 const out = (url, html, cls = "") => `<a class="${cls}" href="${url}" target="_blank" rel="noopener">${html}</a>`;
 
+// Optional parts shared by every item. A part you leave out is not shown.
+const esc = v => String(v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/'/g, "&#39;").replace(/</g, "&lt;");
+const photos = i => (i.images || (i.image ? [i.image] : [])).map(p => (typeof p === "string" ? { src: p } : p));
+const gallery = i => {
+  const list = photos(i);
+  if (!list.length) return "";
+  const first = list[0];
+  return `<div class="gallery" data-images="${esc(JSON.stringify(list))}">
+    <img src="${esc(first.src)}" alt="${esc(first.caption || i.title)}" loading="lazy">
+    <p class="caption">${first.caption || ""}</p>
+    ${list.length > 1 ? `<div class="controls"><button data-step="-1">Previous</button><span>1 / ${list.length}</span><button data-step="1">Next</button></div>` : ""}
+  </div>`;
+};
+const chips = list => (list?.length ? `<ul>${list.map(s => `<li>${s}</li>`).join("")}</ul>` : "");
+const extras = i =>
+  (i.details ? `<dl>${Object.entries(i.details).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>` : "") +
+  (i.bullets?.length ? `<ol class="bullets">${i.bullets.map(b => `<li>${b}</li>`).join("")}</ol>` : "") +
+  chips(i.stack);
+const buttons = i => {
+  const list = [...(i.link ? [{ label: i.linkText || "Open", url: i.link }] : []), ...(i.links || [])];
+  return list.length ? `<div class="row">${list.map(l => out(l.url, l.label, "btn")).join("")}</div>` : "";
+};
+const body = i => `${i.tag || i.date ? `<b class="tag">${i.tag || i.date}</b>` : ""}<h3>${i.title}</h3>${i.text ? `<p>${i.text}</p>` : ""}${extras(i)}${buttons(i)}`;
+const card = i => `<article class="box card">${gallery(i)}${body(i)}</article>`;
+
 const TYPES = {
-  cards: i => `<article class="box card">${i.image ? `<img src="${i.image}" alt="${i.title} certificate" loading="lazy">` : ""}<h3>${i.title}</h3><p>${i.text}</p>${i.link ? out(i.link, i.linkText || "Open", "btn") : ""}</article>`,
-  projects: p => `<article class="box project${p.images ? "" : " solo"}">
-    ${p.images ? `<div class="gallery" data-images='${JSON.stringify(p.images)}'>
-      <img src="${p.images[0]}" alt="${p.title} screenshot" loading="lazy">
-      ${p.images.length > 1 ? `<div class="controls"><button data-step="-1">Previous</button><span>1 / ${p.images.length}</span><button data-step="1">Next</button></div>` : ""}
-    </div>` : ""}
-    <div class="info">${p.tag ? `<b class="tag">${p.tag}</b>` : ""}<h3>${p.title}</h3><p>${p.text}</p>
-      <ul>${p.stack.map(s => `<li>${s}</li>`).join("")}</ul><div class="row">${(p.links || []).map(l => out(l.url, l.label, "btn")).join("")}</div></div>
-  </article>`,
+  cards: card,
+  timeline: card,
+  projects: p => `<article class="box project${photos(p).length ? "" : " solo"}">${gallery(p)}<div class="info">${body(p)}</div></article>`,
   images: i => {
-    const img = `<img src="${i.src}" alt="${i.alt}" loading="lazy">`;
+    const img = `<img src="${i.src}" alt="${i.alt || ""}" loading="lazy">`;
     return `<figure class="box">${i.link ? out(i.link, img) : img}</figure>`;
   },
-  timeline: i => `<article class="box card"><b class="tag">${i.date}</b><h3>${i.title}</h3><p>${i.text}</p></article>`,
+  photos: i => `<figure class="box">${out(i.src, `<img src="${i.src}" alt="${esc(i.caption || "Photo")}" loading="lazy">`)}${i.caption ? `<figcaption>${i.caption}</figcaption>` : ""}</figure>`,
 };
 
-const { hero, socials, sections } = SITE;
+const { hero, socials } = SITE;
+const sections = SITE.sections.filter(s => !s.hidden);
 const links = sections.map(s => `<a href="#${s.id}">${s.title}</a>`).join("") + `<a href="#contact">Contact</a>`;
 const social = socials.map(s => out(s.url, (s.icon ? `<img class="icon" src="${s.icon}" alt="">` : "") + s.label, "btn")).join("");
 
@@ -49,7 +69,10 @@ document.addEventListener("click", e => {
   const g = btn.closest(".gallery"), list = JSON.parse(g.dataset.images);
   const n = (Number(g.dataset.n || 0) + Number(btn.dataset.step) + list.length) % list.length;
   g.dataset.n = n;
-  g.querySelector("img").src = list[n];
+  const img = g.querySelector("img");
+  img.src = list[n].src;
+  img.alt = list[n].caption || "";
+  g.querySelector(".caption").innerHTML = list[n].caption || "";
   g.querySelector("span").textContent = `${n + 1} / ${list.length}`;
 });
 

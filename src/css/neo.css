@@ -88,3 +88,16 @@ nav{flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-end
 nav a{white-space:nowrap;padding:.2rem .4rem}
 @media(max-width:800px){header{flex-wrap:wrap;justify-content:space-between}.brand{order:0}#theme{order:1}nav{order:2;flex-basis:100%;justify-content:flex-start}}
 .btn .icon{display:inline-block;width:1.15em;height:1.15em;margin-right:.45em;vertical-align:-.2em}
+
+/* Photos and details inside items */
+.card .gallery{width:100%;border:var(--line);padding:.6rem}
+.card .controls{gap:.4rem;font-size:.85rem}
+.card .controls button{padding:.3rem .5rem}
+.caption{color:var(--on-color);font-weight:700;margin-top:.5rem}
+.caption:empty{display:none}
+dl{display:grid;grid-template-columns:auto 1fr;gap:.2rem 1rem}
+dt{font-weight:700}
+.bullets{padding-left:1.2rem}
+.bullets li{border:0;padding:0;background:none;font-weight:400}
+.photos figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
+figcaption{font-weight:700;margin-top:.6rem}
